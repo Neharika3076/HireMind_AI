@@ -6,6 +6,10 @@ This repository is a monorepo, but the services are deliberately separate: one R
 
 > **Important security status:** this is a demo project, not production-ready authentication. The repository's recruitment middleware fails closed in production until server-verified recruiter authentication is implemented. A live check on 2026-10-27 also observed the deployed recruitment dashboard accepting fabricated identity headers, which means the deployed service/configuration did not match that safeguard. Do not put real organization or candidate data on the public deployment until this discrepancy and the authentication design are fixed.
 
+## FRONTEND DEPLOYED LINK  -> https://hiremind-coir.onrender.com/
+## BACKEND  DEPLOYED LINK  -> https://hiremind-organization.onrender.com, https://hiremind-ai-2-ymtr.onrender.com
+## RECRUITMENT SERVER LINK -> https://hiremind-resume-ai.onrender.com
+
 ## Contents
 
 - [Capabilities](#capabilities)
