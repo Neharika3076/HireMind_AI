@@ -14,7 +14,7 @@ import "../styles/Dashboard.css";
 import "../styles/OrganizationPages.css";
 import "../styles/EmployeeDashboard.css";
 
-const API = "https://hiremind-organization.onrender.com/api";
+const API = "/api";
 
 function greetingForHour(hour) {
   if (hour < 12) return "Good morning";
@@ -183,9 +183,9 @@ export default function EmployeeDashboard() {
   const openTasks = tasks.length - completedTasks;
   const averageProgress = tasks.length
     ? Math.round(
-        tasks.reduce((total, task) => total + taskProgress(task), 0) /
-          tasks.length
-      )
+      tasks.reduce((total, task) => total + taskProgress(task), 0) /
+      tasks.length
+    )
     : 0;
   const workspacePath = `/${user?.role || "employee"}`;
   const displayName = user?.fullName?.trim().split(/\s+/)[0] || "there";

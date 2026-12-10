@@ -1,4 +1,3 @@
-
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -9,11 +8,11 @@ export default defineConfig({
     port: 5173,
     proxy: {
       "/api/recruitment": {
-        target: process.env.RECRUITMENT_PROXY_TARGET || "http://localhost:3001",
+        target: "http://127.0.0.1:3001",
         changeOrigin: true
       },
       "/api": {
-        target: process.env.ORGANIZATION_PROXY_TARGET || "http://localhost:5000",
+        target: "http://127.0.0.1:5000",
         changeOrigin: true
       }
     }

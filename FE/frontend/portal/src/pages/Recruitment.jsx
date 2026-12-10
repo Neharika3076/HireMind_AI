@@ -3,7 +3,7 @@ import Sidebar from "../components/Sidebar";
 import { isHiringDepartment } from "../utils/departmentAccess";
 import { ORGANIZATION_API_BASE_URL, RECRUITMENT_API_BASE_URL } from "../config/api";
 import "./Recruitment.css";
-const API = "https://hiremind-organization.onrender.com/api";
+const API = "/api";
 const API_BASE = RECRUITMENT_API_BASE_URL;
 
 const TABS = ["Overview", "Jobs", "Screening", "Candidates", "Interviews", "Emails"];
@@ -613,25 +613,25 @@ export default function Recruitment() {
               ))}
             </div>
             <section className="recruitment-panel">
-              
-<div className="recruitment-panel-heading">
-  <div>
-    <span className="recruitment-eyebrow">CANDIDATE COMMUNICATION</span>
-    <h2>Email composer</h2>
-  </div>
 
-  <span
-    className={
-      emailConfigured
-        ? "recruitment-email-ready"
-        : "recruitment-hint"
-    }
-  >
-    {emailConfigured
-      ? "Resend delivery configured"
-      : "Email unavailable — preview only"}
-  </span>
-</div>
+              <div className="recruitment-panel-heading">
+                <div>
+                  <span className="recruitment-eyebrow">CANDIDATE COMMUNICATION</span>
+                  <h2>Email composer</h2>
+                </div>
+
+                <span
+                  className={
+                    emailConfigured
+                      ? "recruitment-email-ready"
+                      : "recruitment-hint"
+                  }
+                >
+                  {emailConfigured
+                    ? "Resend delivery configured"
+                    : "Email unavailable — preview only"}
+                </span>
+              </div>
 
               <div className="recruitment-activity-list">
                 {activity.length ? activity.map((item) => (

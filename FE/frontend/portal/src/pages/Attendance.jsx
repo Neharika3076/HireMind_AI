@@ -6,7 +6,7 @@ import { isHiringDepartment } from "../utils/departmentAccess";
 import { ORGANIZATION_API_BASE_URL } from "../config/api";
 import "../styles/OrganizationPages.css";
 
-const API = "https://hiremind-organization.onrender.com/api";
+const API = "/api";
 
 function formatTime(value) {
   if (!value) return "—";
@@ -864,7 +864,7 @@ export default function Attendance() {
                           </div>
                         </td>
                       )}
-                      {isAdmin &&                       <td>{roleLabel(member.role)}</td>}
+                      {isAdmin && <td>{roleLabel(member.role)}</td>}
                       {isAdmin && <td>{member.department?.name || "Not assigned"}</td>}
                       <td>{formatDate(record.dateKey)}</td>
                       <td>{formatTime(record.checkInAt)}</td>
