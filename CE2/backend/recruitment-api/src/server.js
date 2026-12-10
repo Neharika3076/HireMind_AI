@@ -75,8 +75,8 @@ app.get(["/ai-interview", "/ai-interview.html"], (_req, res) => {
   });
 });
 
-const legacyFrontendRoot = fileURLToPath(new URL("../../../frontend/legacy/", import.meta.url));
-const resumeAnalyzerRoot = fileURLToPath(new URL("../../../frontend/resume-analyzer/", import.meta.url));
+const legacyFrontendRoot = fileURLToPath(new URL("../../../../frontend/legacy/", import.meta.url));
+const resumeAnalyzerRoot = fileURLToPath(new URL("../../../../frontend/resume-analyzer/", import.meta.url));
 app.get("/resume-analyzer/runtime-config.js", (_req, res) => {
   res.type("application/javascript").setHeader("Cache-Control", "no-store");
   res.send(`window.HIREMIND_AI_API_URL = ${JSON.stringify(config.hireMindBaseUrl)};`);

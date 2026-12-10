@@ -5,7 +5,7 @@ import { isHiringDepartment } from "../utils/departmentAccess";
 import { ORGANIZATION_API_BASE_URL } from "../config/api";
 import "../styles/OrganizationPages.css";
 
-const API = "https://hiremind-organization.onrender.com/api";
+const API = "/api";
 
 function getRoleLabel(role) {
   const normalized = String(role || "").trim().toLowerCase();
@@ -344,8 +344,8 @@ export default function Directory() {
                         (member) =>
                           String(
                             member.department?._id ||
-                              member.department ||
-                              ""
+                            member.department ||
+                            ""
                           ) === String(item._id)
                       );
 

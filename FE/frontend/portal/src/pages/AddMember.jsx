@@ -4,7 +4,7 @@ import Sidebar from "../components/Sidebar";
 import { ORGANIZATION_API_BASE_URL } from "../config/api";
 import "../styles/OrganizationPages.css";
 
-const API = "https://hiremind-organization.onrender.com/api";
+const API = "/api";
 
 const emptyMember = {
   fullName: "",
@@ -228,50 +228,50 @@ export default function AddMember() {
   }
 
 
-async function addMember(event) {
-  event.preventDefault();
-  setBusy(true);
-  setError("");
-  setMessage("");
+  async function addMember(event) {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
+    setMessage("");
 
-  try {
-    if (!memberForm.department) {
-      throw new Error("Please create or select a department first.");
+    try {
+      if (!memberForm.department) {
+        throw new Error("Please create or select a department first.");
+      }
+
+      if (!memberForm.role) {
+        throw new Error("Please select an account role.");
+      }
+
+      const payload = {
+        ...memberForm,
+        role: String(memberForm.role).trim().toLowerCase(),
+      };
+
+      console.log("Creating member with role:", payload.role);
+
+      await request("/users", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
+
+      setMessage("Member created successfully.");
+
+      const assignedDepartment = memberForm.department;
+
+      setMemberForm({
+        ...emptyMember,
+        department: assignedDepartment,
+      });
+
+      const memberData = await request("/users");
+      setMembers(memberData.users || []);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
     }
-
-    if (!memberForm.role) {
-      throw new Error("Please select an account role.");
-    }
-
-    const payload = {
-      ...memberForm,
-      role: String(memberForm.role).trim().toLowerCase(),
-    };
-
-    console.log("Creating member with role:", payload.role);
-
-    await request("/users", {
-      method: "POST",
-      body: JSON.stringify(payload),
-    });
-
-    setMessage("Member created successfully.");
-
-    const assignedDepartment = memberForm.department;
-
-    setMemberForm({
-      ...emptyMember,
-      department: assignedDepartment,
-    });
-
-    const memberData = await request("/users");
-    setMembers(memberData.users || []);
-  } catch (err) {
-    setError(err.message);
-  } finally {
-    setBusy(false);
   }
-}
 
   const selectedDepartment = departments.find(
     (department) =>
@@ -296,11 +296,11 @@ async function addMember(event) {
     const expectedManagerRole = isHiringDepartmentMember
       ? "admin"
       : {
-          employee: "manager",
-          manager: "executive",
-          executive: "admin",
-          hr: "admin",
-        }[memberForm.role];
+        employee: "manager",
+        manager: "executive",
+        executive: "admin",
+        hr: "admin",
+      }[memberForm.role];
 
     // Only show the required reporting role.
     if (!expectedManagerRole || memberRole !== expectedManagerRole) {

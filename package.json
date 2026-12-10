@@ -9,5 +9,8 @@
     "dev:frontend": "node backend/dev.js frontend",
     "build": "npm --prefix frontend/portal run build",
     "test": "npm --prefix backend/recruitment-api test && npm --prefix backend/organization-api test"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.6"
   }
 }

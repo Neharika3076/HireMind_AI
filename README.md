@@ -257,7 +257,7 @@ These are the URLs used during the latest project check; verify them in Render i
 For the Portal Render service, set:
 
 ```text
-VITE_ORGANIZATION_API_BASE=https://hiremind-organization.onrender.com/api
+VITE_ORGANIZATION_API_BASE=/api
 VITE_RECRUITMENT_API_BASE=https://hiremind-ai-2-ymtr.onrender.com/api/recruitment
 ```
 

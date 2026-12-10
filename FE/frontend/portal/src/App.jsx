@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import AdminDashboard from "./pages/AdminDashboard";
@@ -488,7 +488,7 @@ return (
 <Route path="/manager/attendance" element={<Attendance />} />
 <Route path="/manager/payroll" element={<Payroll />} />
     <Route
-      path="*"
+      path="/"
       element={
         <>
         {
@@ -521,6 +521,7 @@ return (
         </>
       }
     />
+    <Route path="*" element={<Navigate to="/" replace />} />
   </Routes>
 );
 }
